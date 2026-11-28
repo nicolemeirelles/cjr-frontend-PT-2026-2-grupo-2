@@ -5,10 +5,13 @@ import StarRating from "./StarRating";
 import "./review.css";
 
 type Props = {
+  /** "store" (padrão) avalia a loja; "product" avalia o produto. */
   kind?: "store" | "product";
   targetId: number;
   targetName: string;
+  /** Se vier, o modal funciona em modo edição (Salvar / Deletar). */
   review?: { id: number; rating: number; comment: string | null };
+  /** Só para loja: para onde ir depois de deletar. */
   afterDeleteHref?: string;
 };
 
