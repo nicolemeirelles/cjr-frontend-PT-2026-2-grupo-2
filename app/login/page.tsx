@@ -1,12 +1,3 @@
-<<<<<<< HEAD
-export default function Login(){
-    return (
-        <div>
-
-        </div>
-    );
-}
-=======
 "use client";
 import { useState, type FormEvent } from "react";
 import Image from "next/image";
@@ -209,4 +200,3 @@ export default function Login() {
     </main>
   );
 }
->>>>>>> dev
