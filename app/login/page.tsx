@@ -15,13 +15,11 @@ export default function Login() {
   const [showPassword, setShowPassword] = useState(false);
   const [loading, setLoading] = useState(false);
   const [error, setError] = useState("");
-  const [notice, setNotice] = useState("");
 
   async function handleSubmit(event: FormEvent<HTMLFormElement>) {
     event.preventDefault();
     if (loading) return;
     setError("");
-    setNotice("");
 
     if (!email.trim() || !password) {
       setError("Preencha o e-mail e a senha.");
@@ -166,16 +164,9 @@ export default function Login() {
               </button>
             </div>
 
-            <button
-              type="button"
-              onClick={() => {
-                setError("");
-                setNotice("A recuperação de senha ainda não está disponível.");
-              }}
-              className="login-forgotPassword"
-            >
+            <Link href="/recuperar-senha" className="login-forgotPassword">
               Esqueceu sua senha?
-            </button>
+            </Link>
 
             <button type="submit" disabled={loading} className="login-submit">
               {loading ? "ENTRANDO..." : "ENTRAR"}
@@ -187,11 +178,6 @@ export default function Login() {
             {error && (
               <p id="login-error" role="alert" className="login-error">
                 {error}
-              </p>
-            )}
-            {notice && (
-              <p role="status" className="login-notice">
-                {notice}
               </p>
             )}
           </form>
